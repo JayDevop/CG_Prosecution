@@ -1,0 +1,31 @@
+/* Ensure list styles show up inside the editable area */
+.note-editable ul {
+    padding-inline-start: 30px;
+    list-style: disc inside !important;
+}
+
+.note-editable ul ul {
+    padding-inline-start: 40px;
+}
+
+.note-editable ol {
+    list-style: decimal inside !important;
+}
+
+.note-editable li {
+    display: list-item !important;
+}
+
+/* Light default text color */
+.note-editable {
+    color: #999 !important;
+}
+
+/* Placeholder text styling */
+.note-placeholder {
+    color: #999 !important;
+}
+
+.note-editor .dropdown-toggle::after {
+    display: none !important;
+}

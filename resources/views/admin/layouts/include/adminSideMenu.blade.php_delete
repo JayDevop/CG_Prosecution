@@ -1,0 +1,391 @@
+<div class="app-menu navbar-menu">
+    <!-- LOGO -->
+    <div class="navbar-brand-box">
+        <!-- Dark Logo-->
+        <a href="#" class="logo logo-dark">
+            <span class="logo-sm">
+                <img src="{{ asset('admin-assets/images/logo.png')}}" alt="" height="50">
+            </span>
+            <span class="logo-lg">
+                <img src="{{ asset('admin-assets/images/logo.png')}}" alt="" height="100">
+            </span>
+        </a>
+        <!-- Light Logo-->
+        <a href="#" class="logo logo-light">
+            <span class="logo-sm">
+                <img src="{{ asset('admin-assets/images/logo.png')}}" alt="" height="50">
+            </span>
+            <span class="logo-lg">
+                <img src="{{ asset('admin-assets/images/logo.png')}}" alt="" height="100">
+            </span>
+        </a>
+        <button type="button" class="btn btn-sm p-0 fs-20 header-item float-end btn-vertical-sm-hover"
+            id="vertical-hover">
+            <i class="ri-record-circle-line"></i>
+        </button>
+    </div>
+    <div id="scrollbar">
+        <div class="container-fluid">
+            <div id="two-column-menu">
+            </div>
+            <ul class="navbar-nav" id="navbar-nav">
+                <li class="menu-title"><span data-key="t-menu">Menu</span></li>
+
+                {{-- <li class="nav-item">
+                    <a class="nav-link menu-link" href="{{ route('admin.dashboardData')}}">
+                        <i class="ri-dashboard-2-line"></i> <span data-key="t-widgets">Dashboard</span>
+                    </a>
+                </li> --}}
+
+                @if(in_array(session('user_level_id'), [5, 6]))
+                    <li class="nav-item">
+                        <a class="nav-link menu-link" href="{{ route('admin.dash') }}">
+                        <i class="ri-home-2-fill"></i> <span data-key="t-widgets">Home</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link menu-link" href="#sidebarMaps" data-bs-toggle="collapse" role="button"
+                            aria-expanded="false" aria-controls="sidebarMaps">
+                            <i class="ri-honour-fill"></i> <span data-key="t-maps">Innovation</span>
+                        </a>
+                        <div class="collapse menu-dropdown" id="sidebarMaps">
+                            <ul class="nav nav-sm flex-column">
+                                <li class="nav-item">
+                                    <a href="{{ route('admin.form') }}" class="nav-link" data-key="t-google">
+                                        Add Innovation
+                                    </a>
+                                </li>
+                                {{-- <li class="nav-item">
+                                    <a class="nav-link" href="{{ route('admin.formOldEntry') }}">
+                                        Add Innovation (old)
+                                    </a>
+                                </li> --}}
+                                <li class="nav-item">
+                                    {{-- <a href="{{ route('admin.innovationList') }}" class="nav-link" data-key="t-vector">
+                                        Innovation List
+                                    </a> --}}
+                                    <a href="{{ route('rpt.innovationAllList') }}" class="nav-link" data-key="t-vector">
+                                        Innovation List
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </li>
+
+                    {{-- this menu show only for department --}}
+                    @if(session('department_id') != null)
+                    <li class="nav-item">
+                        <a class="nav-link menu-link" href="#sidebarMapService" data-bs-toggle="collapse" role="button"
+                            aria-expanded="false" aria-controls="sidebarMapService">
+                            <i class="ri-honour-fill"></i> <span data-key="t-maps">Popular Services</span>
+                        </a>
+                        <div class="collapse menu-dropdown" id="sidebarMapService">
+                            <ul class="nav nav-sm flex-column">
+                                <li class="nav-item">
+                                    <a href="{{ route('serv.popularServiceEntry') }}" class="nav-link" data-key="t-google">
+                                        Add Popular Services
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="{{ route('serv.popularServiceList') }}" class="nav-link" data-key="t-vector">
+                                        Popular Services List
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link menu-link" href="#sidebarMapsChallenge" data-bs-toggle="collapse" role="button"
+                            aria-expanded="false" aria-controls="sidebarMapsChallenge">
+                            <i class="ri-honour-fill"></i> <span data-key="t-maps">100 Days Challenge</span>
+                        </a>
+
+                        <div class="collapse menu-dropdown" id="sidebarMapsChallenge">
+                            <ul class="nav nav-sm flex-column">
+                                <li class="nav-item">
+                                    <a class="nav-link menu-link" href="{{ route('hundred.HundredDaysActionForm')}}">
+                                        <span data-key="t-widgets">Prapatra A Entry</span>
+                                    </a>
+                                </li>
+
+                                <li class="nav-item">
+                                    <a class="nav-link menu-link" href="{{ route('hundred.HundredDaysEntryForm')}}">
+                                        <span data-key="t-widgets">Prapatra B Entry</span>
+                                    </a>
+                                </li>
+
+
+                                <li class="nav-item">
+                                    <a class="nav-link menu-link" href="{{ route('hundred.HundredDaysEntrylist') }}">
+                                        <span data-key="t-widgets">Prapatra A List</span>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link menu-link" href="{{ route('hundred.prapatraBEntryList') }}">
+                                        <span data-key="t-widgets">Prapatra B List</span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </li>
+                    @endif
+                    @if(in_array(session('user_level_id'), [ 5, 6]))
+                        <li class="nav-item">
+                            <a class="nav-link menu-link" href="#sidebarMapWeeding" data-bs-toggle="collapse" role="button"
+                                aria-expanded="false" aria-controls="sidebarMapWeeding">
+                                <i class="ri-honour-fill"></i> <span data-key="t-maps">Weeding Out Records</span>
+                            </a>
+                            <div class="collapse menu-dropdown" id="sidebarMapWeeding">
+                                <ul class="nav nav-sm flex-column">
+                                    <li class="nav-item">
+                                        <a href="{{ route('weed.weedingOutEntry') }}" class="nav-link" data-key="t-google">
+                                            Add Weeding Out Records
+                                        </a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a href="{{ route('weed.weedingOutList') }}" class="nav-link" data-key="t-vector">
+                                            Weeding Out Records List
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </li>
+                    @endif
+                    @if(session('department_id') != null)
+                    <li class="nav-item">
+                        <a class="nav-link menu-link" href="#sidebarSTSCService" data-bs-toggle="collapse" role="button"
+                            aria-expanded="false" aria-controls="sidebarSTSCService">
+                            <i class="ri-honour-fill"></i> <span data-key="t-maps">SC/ST Scheme Info</span>
+                        </a>
+                        <div class="collapse menu-dropdown" id="sidebarSTSCService">
+                            <ul class="nav nav-sm flex-column">
+                                <li class="nav-item">
+                                    <a href="{{ route('serv.StSCSchemeDetailsEntry') }}" class="nav-link" data-key="t-google">
+                                        Add SC/ST Scheme Info
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="{{ route('rpt.stSCSchemeDetailsList') }}" class="nav-link" data-key="t-vector">
+                                        SC/ST Scheme Info List
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </li>
+                    @endif
+
+                    {{-- @if(in_array(session('user_level_id'), [ 5, 6]))
+                        <li class="nav-item">
+                            <a class="nav-link menu-link" href="#sidebarMapWeeding" data-bs-toggle="collapse" role="button"
+                                aria-expanded="false" aria-controls="sidebarMapWeeding">
+                                <i class="ri-honour-fill"></i> <span data-key="t-maps">Weeding Out Records</span>
+                            </a>
+                            <div class="collapse menu-dropdown" id="sidebarMapWeeding">
+                                <ul class="nav nav-sm flex-column">
+                                    <li class="nav-item">
+                                        <a href="{{ route('weed.weedingOutEntry') }}" class="nav-link" data-key="t-google">
+                                            Add Weeding Out Records
+                                        </a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a href="{{ route('weed.weedingOutList') }}" class="nav-link" data-key="t-vector">
+                                            Weeding Out Records List
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </li>
+                    @endif --}}
+
+
+                    <li class="nav-item">
+                        <a class="nav-link menu-link" href="{{ route('admin.profileManualUpdate') }}">
+                        <i class="ri-profile-fill"></i> <span data-key="t-widgets">Profile Update</span>
+                        </a>
+                    </li>
+                @endif
+
+                {{-- menu for circle --}}
+                @if(in_array(session('user_level_id'), [4]))
+                    <li class="nav-item">
+                        <a class="nav-link menu-link" href="{{ route('admin.dash') }}">
+                        <i class="ri-home-2-fill"></i> <span data-key="t-widgets">Home</span>
+                        </a>
+                    </li>
+
+                    {{-- this menu show only for department --}}
+                    @if(session('department_id') != null)
+                    <li class="nav-item">
+                        <a class="nav-link menu-link" href="#sidebarMapService" data-bs-toggle="collapse" role="button"
+                            aria-expanded="false" aria-controls="sidebarMapService">
+                            <i class="ri-honour-fill"></i> <span data-key="t-maps">Popular Services</span>
+                        </a>
+                        <div class="collapse menu-dropdown" id="sidebarMapService">
+                            <ul class="nav nav-sm flex-column">
+                                <li class="nav-item">
+                                    <a href="{{ route('serv.popularServiceEntry') }}" class="nav-link" data-key="t-google">
+                                        Add Popular Services
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="{{ route('serv.popularServiceList') }}" class="nav-link" data-key="t-vector">
+                                        Popular Services List
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link menu-link" href="#sidebarMapsChallenge" data-bs-toggle="collapse" role="button"
+                            aria-expanded="false" aria-controls="sidebarMapsChallenge">
+                            <i class="ri-honour-fill"></i> <span data-key="t-maps">100 Days Challenge</span>
+                        </a>
+
+                        <div class="collapse menu-dropdown" id="sidebarMapsChallenge">
+                            <ul class="nav nav-sm flex-column">
+                                <li class="nav-item">
+                                    <a class="nav-link menu-link" href="{{ route('hundred.HundredDaysActionForm')}}">
+                                        <span data-key="t-widgets">Prapatra A Entry</span>
+                                    </a>
+                                </li>
+
+                                <li class="nav-item">
+                                    <a class="nav-link menu-link" href="{{ route('hundred.HundredDaysEntryForm')}}">
+                                        <span data-key="t-widgets">Prapatra B Entry</span>
+                                    </a>
+                                </li>
+
+
+                                <li class="nav-item">
+                                    <a class="nav-link menu-link" href="{{ route('hundred.HundredDaysEntrylist') }}">
+                                        <span data-key="t-widgets">Prapatra A List</span>
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link menu-link" href="{{ route('hundred.prapatraBEntryList') }}">
+                                        <span data-key="t-widgets">Prapatra B List</span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </li>
+                    @endif
+
+                    {{-- <li class="nav-item">
+                        <a class="nav-link menu-link" href="#sidebarMaps" data-bs-toggle="collapse" role="button"
+                            aria-expanded="false" aria-controls="sidebarMaps">
+                            <i class="ri-honour-fill"></i> <span data-key="t-maps">Innovation</span>
+                        </a>
+                        <div class="collapse menu-dropdown" id="sidebarMaps">
+                            <ul class="nav nav-sm flex-column">
+                                <li class="nav-item">
+                                    <a href="{{ route('admin.form') }}" class="nav-link" data-key="t-google">
+                                        Add Innovation
+                                    </a>
+                                </li>
+                                <li class="nav-item">
+                                    <a href="{{ route('rpt.innovationAllList') }}" class="nav-link" data-key="t-vector">
+                                        Innovation List
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </li> --}}
+
+                    <li class="nav-item">
+                        <a class="nav-link menu-link" href="{{ route('admin.profileManualUpdate') }}">
+                        <i class="ri-profile-fill"></i> <span data-key="t-widgets">Profile Update</span>
+                        </a>
+                    </li>
+                @endif
+
+                    {{-- <li class="nav-item">
+                        <a class="nav-link menu-link" href="{{ route('admin.form') }}">
+                            <i class="ri-file-list-3-line"></i> <span data-key="t-widgets">Innovation Form</span>
+                        </a>
+                    </li> --}}
+                    {{-- <li class="nav-item">
+                        <a class="nav-link menu-link" href="{{ route('admin.transfer') }}">
+                            <i class="ri-layout-grid-line"></i> <span data-key="t-widgets">Transfer Form</span>
+                        </a>
+                    </li> --}}
+
+                    {{-- @if(in_array(session('user_level_id'), [4, 5, 6]))
+                    <li class="nav-item">
+                        <a class="nav-link menu-link" href="{{ route('admin.profileManualUpdate') }}">
+                            <i class="ri-shield-user-line"></i> <span data-key="t-widgets">Profile Update</span>
+                        </a>
+                    </li>
+                    @endif --}}
+
+
+                {{-- CM, State, Admin --}}
+                @if(in_array(session('user_level_id'), [1, 2, 3]))
+                    {{-- <li class="nav-item">
+                        <a class="nav-link menu-link" href="{{ route('admin.dashboardData')}}">
+                            <i class="ri-dashboard-2-line"></i> <span data-key="t-widgets">Dashboard</span>
+                        </a>
+                    </li> --}}
+                    <li class="nav-item">
+                        <a class="nav-link menu-link" href="{{ route('admin.dashboardState') }}">
+                        <i class="ri-home-2-fill"></i> <span data-key="t-widgets">Home</span>
+                        </a>
+                    </li>
+                @endif
+
+                {{-- State, Admin --}}
+                @if(in_array(session('user_level_id'), [2, 3]))
+                    {{-- <li class="nav-item">
+                        <a class="nav-link menu-link" href="{{ route('admin.report') }}">
+                            <i class="ri-layout-grid-line"></i> <span data-key="t-widgets">Innovation List (old)</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link menu-link" href="{{ route('admin.formOldEntry') }}">
+                            <i class="ri-layout-grid-line"></i> <span data-key="t-widgets">Add Innovation (old)</span>
+                        </a>
+                    </li> --}}
+                    <li class="nav-item">
+                        <a class="nav-link menu-link" href="#sidebarMaps" data-bs-toggle="collapse" role="button"
+                            aria-expanded="false" aria-controls="sidebarMaps">
+                            <i class="ri-honour-fill"></i> <span data-key="t-maps">Report</span>
+                        </a>
+
+                        <div class="collapse menu-dropdown" id="sidebarMaps">
+                            <ul class="nav nav-sm flex-column">
+                                <li class="nav-item">
+                                    <a href="{{ route('admin.userRegistrationList') }}" class="nav-link"
+                                        data-key="t-vector">
+                                        User Registration Report
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="collapse menu-dropdown" id="sidebarMaps">
+                            <ul class="nav nav-sm flex-column">
+                                <li class="nav-item">
+                                    <a href="{{ route('admin.innovationList') }}" class="nav-link"
+                                        data-key="t-vector">
+                                        Innovation List
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link menu-link" href="{{ route('admin.userList')}}">
+                            <i class="ri-shield-user-line"></i> <span data-key="t-widgets">Manage Users</span>
+                        </a>
+                    </li>
+                @endif
+
+
+            </ul>
+        </div>
+        <!-- Sidebar -->
+    </div>
+    <div class="sidebar-background"></div>
+</div>

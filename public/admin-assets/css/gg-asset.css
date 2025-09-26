@@ -1,0 +1,180 @@
+    
+    .h2_head {
+    margin-top: 20px;
+    font-weight: 700;
+    font-size: 20px;
+    color: #12285f;
+    }
+    .redastrick{
+    color: red;
+    }
+    #infoDiv, #infoDiv1, #infoDiv2, #infoDiv3 {
+    display: none;
+    }
+    .content-div {
+    display: none;
+    }
+    #myDiv {
+    display: none;
+    }
+
+    .card-animate.card1 {
+        background: linear-gradient(180deg, #1a51da 0%, #173589 100%);
+        /* background: linear-gradient(180deg, #34446c 0%, #0e3083 100%); */
+        /* background: linear-gradient(180deg, #8903F7 0%, #FF7C54 100%); */
+        /* background: linear-gradient(180deg, #4b71d4 0%, #7a209d 100%); */
+
+        /* box-shadow: rgba(6, 24, 44, 0.4) 0px 0px 0px 2px, rgba(6, 24, 44, 0.65) 0px 4px 6px -1px, rgba(255, 255, 255, 0.08) 0px 1px 0px inset; */
+        color: #fff;
+        border-radius: 20px;
+    }
+
+    .card-animate.card2 {
+        background: linear-gradient(180deg, #002382 0%, #2957cd 100%);
+        /* background: linear-gradient(180deg, #34446c 0%, #0e3083 100%); */
+        /* background: linear-gradient(180deg, #8903F7 0%, #FF7C54 100%); */
+        /* background: linear-gradient(180deg, #3C72FC 0%, #C700B1 100%); */
+        /* box-shadow: rgba(6, 24, 44, 0.4) 0px 0px 0px 2px, rgba(6, 24, 44, 0.65) 0px 4px 6px -1px, rgba(255, 255, 255, 0.08) 0px 1px 0px inset; */
+        color: #fff;
+        border-radius: 20px;
+    }
+
+    .bg-soft-success {
+        background-color: rgb(0 0 0 / 18%) !important;
+    }
+
+    .avatar-sm {
+        height: 2rem;
+        width: 2rem;
+
+    }
+
+    .card1 a,
+    h4,
+    i {
+        color: #fff;
+    }
+
+    .card2 a,
+    h4,
+    i {
+        color: #fff;
+    }
+
+    .card1 span {
+        color: #fff;
+    }
+
+    .card2 span {
+        color: #fff;
+    }
+
+    body {
+        background: url('../admin-assets/images/why-choose-us-bg.jpg')
+    }
+
+    /* .footer {
+        left: 0px;
+    } */
+
+    /* .main-content {
+        margin-left: 0px;
+    }
+
+    #page-topbar {
+        margin-left: 0px;
+    } */
+
+    /* @media (min-width: 768px) {
+        #page-topbar {
+            left: 0px;
+        }
+    } */
+      
+
+       
+
+        @media screen and (max-width: 768px) {
+            .h2_head {
+                margin-top: 20px;
+                font-weight: 700;
+                font-size: 16px;
+                color: #12285f;
+            }
+        }
+        .table-light {
+            /* --vz-table-color: #000;
+            --vz-table-bg: #d3e9ff; */
+            --vz-table-color: #ffffff;
+            --vz-table-bg: #12285f;
+        }
+        .text-bg-primary {
+            color: #fff !important;
+            background-color: #cf7035!important;
+        }
+        tbody, td, tfoot, th, thead, tr {
+            border-color: inherit;
+            border-style: solid;
+            border-width: 0;
+            border-color: #cfd4e1;
+
+        }
+        .navbar-header .user-name-text {
+            color: var(--vz-gray-700);
+            font-size: 11px;
+        }
+        .fs-12{
+            font-size: 9px!important;
+        }
+                
+
+    /* adminlayout css */
+    .fieldName {
+        flex: 0 0 40%;
+        text-align: left;
+        color: #012a53;
+        font-size: 14px;
+    }
+
+    .colon {
+        flex: 0 0 5%;
+        text-align: left;
+        color: #012a53;
+    }
+
+    .fieldValue {
+        flex: 1;
+        text-align: left;
+        color: #012A53;
+        font-size: 14px;
+        font-weight: 500;
+    }
+
+    .modal-header {
+        box-shadow: 0 0 12px -6px rgba(0, 0, 0, 0.3);
+    }
+
+    .modal-footer {
+        box-shadow: 0 0 12px -6px rgba(0, 0, 0, 0.3);
+    }
+    .table-light.text-center{
+        text-align: left!important;
+    }
+    .dt-button.btn-success {
+        background-color: #3666de !important;
+        border-color: #000000 !important;
+        color: white !important;
+        padding: 8px 16px;
+        margin-left: 15px; /* adjust as needed */
+        border-radius: 5px;
+    }
+    
+    .table-card .dataTables_filter, .table-card .dataTables_length {
+        padding: 0rem!important;
+        padding-bottom: 0;
+    }
+    .dataTables_wrapper.no-footer{
+        padding: 10px;
+    }
+    /* login & Logout page css */
+    
